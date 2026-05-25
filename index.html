@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, modern responsive image gallery with fluid zoom transitions, filtering, search, favorites, full keyboard navigation, and interactive lightbox.">
+    <title>Image Gallery</title>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <!-- Global Loading Spinner -->
+    <div class="spinner-container" id="global-loader" aria-label="Loading application">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Glowing Background Decors -->
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header>
+            <div class="logo-container">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon" aria-hidden="true"></i>
+                <h1>Image Gallery</h1>
+            </div>
+            <p class="subtitle">Explore high-resolution visual art and photography</p>
+        </header>
+
+        <!-- Gallery Control Dashboard -->
+        <section class="dashboard" aria-label="Gallery Controls">
+            <div class="dashboard-top">
+                <!-- Search Bar -->
+                <div class="search-wrapper">
+                    <input type="text" id="search-bar" class="search-input" placeholder="Search images by title..." aria-label="Search images">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </div>
+
+                <!-- Theme / Favorites / Actions -->
+                <div class="action-buttons">
+                    <!-- Favorite filter toggle -->
+                    <button id="toggle-favorites-view" class="btn-icon" title="Show Bookmarked Favorites" aria-label="Show Bookmarked Favorites">
+                        <i class="fa-regular fa-heart"></i>
+                        <span id="fav-badge" class="favorite-badge" style="display: none;">0</span>
+                    </button>
+
+                    <!-- Theme switcher -->
+                    <button id="toggle-theme" class="btn-icon" title="Toggle Light/Dark Theme" aria-label="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Categories Filter -->
+            <nav class="categories-wrapper" aria-label="Image Categories">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="nature">Nature</button>
+                <button class="filter-btn" data-category="technology">Technology</button>
+                <button class="filter-btn" data-category="travel">Travel</button>
+                <button class="filter-btn" data-category="animals">Animals</button>
+                <button class="filter-btn" data-category="food">Food</button>
+            </nav>
+        </section>
+
+        <!-- Main Gallery Grid -->
+        <main class="gallery-grid" id="gallery-grid" aria-live="polite">
+            <!-- Items injected dynamically via JavaScript -->
+        </main>
+
+        <!-- No Results Visual -->
+        <div class="no-results" id="no-results-alert">
+            <i class="fa-solid fa-images" aria-hidden="true"></i>
+            <h3>No Images Found</h3>
+            <p>Try modifying your search query or choosing another category.</p>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal Container -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox Viewer">
+        
+        <!-- Lightbox Top Control bar -->
+        <div class="lightbox-header">
+            <div class="lightbox-counter" id="lightbox-counter">Image 0 of 0</div>
+            <div class="lightbox-toolbar">
+                <!-- Slideshow toggle -->
+                <button class="lightbox-btn" id="lightbox-slideshow" title="Play Slideshow (Auto Rotation)" aria-label="Play Slideshow">
+                    <i class="fa-solid fa-play"></i>
+                </button>
+                <!-- Fullscreen Toggle -->
+                <button class="lightbox-btn" id="lightbox-fullscreen" title="Toggle Fullscreen" aria-label="Toggle Fullscreen">
+                    <i class="fa-solid fa-expand"></i>
+                </button>
+                <!-- Download button -->
+                <a href="" download="" id="lightbox-download" class="lightbox-btn" title="Download High-Res Image" aria-label="Download Image">
+                    <i class="fa-solid fa-download"></i>
+                </a>
+                <!-- Favorite toggle inside lightbox -->
+                <button class="lightbox-btn fav-btn" id="lightbox-favorite" title="Save to Favorites" aria-label="Save to Favorites">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <!-- Close Button -->
+                <button class="lightbox-btn" id="lightbox-close" title="Close Lightbox (Esc)" aria-label="Close Lightbox">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Lightbox Main Frame (Image & Side Navs) -->
+        <div class="lightbox-main">
+            <!-- Nav buttons -->
+            <button class="nav-arrow prev" id="lightbox-prev" aria-label="Previous Image">
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            
+            <div class="lightbox-img-wrapper">
+                <img src="" alt="" id="lightbox-img" class="lightbox-image">
+                <!-- Bottom progress loader for slideshow -->
+                <div class="slideshow-progress" id="slideshow-progress"></div>
+            </div>
+
+            <button class="nav-arrow next" id="lightbox-next" aria-label="Next Image">
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <!-- Lightbox Metadata footer -->
+        <div class="lightbox-footer">
+            <h2 class="lightbox-title" id="lightbox-title">Image Title</h2>
+            <p class="lightbox-desc" id="lightbox-desc">Image Description</p>
+        </div>
+    </div>
+
+    <!-- Core Script -->
+    <script src="app.js"></script>
+</body>
+</html>
